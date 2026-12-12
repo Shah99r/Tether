@@ -113,6 +113,16 @@
                 android:text="Security History"
                 android:textColor="@color/white"
                 android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnScanBle"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#00838F"
+                android:text="Find Nearby Tether Device"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <!-- Card: Status Summary -->

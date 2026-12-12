@@ -2,6 +2,8 @@ package com.example.tether;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.app.admin.DevicePolicyManager;
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -14,6 +16,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 public class MainActivity extends AppCompatActivity {
+
+    private BleScannerHelper bleScannerHelper;
+    private androidx.appcompat.app.AlertDialog detectedDialog;
 
     @Override
     protected void onCreate(Bundle s) {
@@ -35,6 +40,7 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(this, ResetPinActivity.class)));
         findViewById(R.id.btnHistory).setOnClickListener(v ->
                 startActivity(new Intent(this, HistoryActivity.class)));
+        findViewById(R.id.btnScanBle).setOnClickListener(v -> startBleScan());
     }
 
     private void saveTrusted(EditText etTrusted) {
@@ -59,6 +65,67 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         updateStatus();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (bleScannerHelper != null && bleScannerHelper.isScanning()) {
+            bleScannerHelper.stopScan(this);
+        }
+    }
+
+    @SuppressWarnings("MissingPermission")
+    private void startBleScan() {
+        if (!BleScannerHelper.hasScanPermission(this)) {
+            Toast.makeText(this, "BLE scan permission required. Please grant in Permissions.", Toast.LENGTH_LONG).show();
+            startActivity(new Intent(this, PermissionsActivity.class));
+            return;
+        }
+
+        BluetoothManager bm = (BluetoothManager) getSystemService(Context.BLUETOOTH_SERVICE);
+        BluetoothAdapter btAdapter = bm != null ? bm.getAdapter() : null;
+        if (btAdapter == null || !btAdapter.isEnabled()) {
+            try {
+                if (BleScannerHelper.hasConnectPermission(this)) {
+                    startActivity(new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE));
+                } else {
+                    Toast.makeText(this, "Please turn on Bluetooth", Toast.LENGTH_SHORT).show();
+                }
+            } catch (Throwable t) {
+                Toast.makeText(this, "Please turn on Bluetooth", Toast.LENGTH_SHORT).show();
+            }
+            return;
+        }
+
+        if (bleScannerHelper == null) {
+            bleScannerHelper = new BleScannerHelper();
+        }
+
+        Toast.makeText(this, "Scanning for nearby Tether devices...", Toast.LENGTH_SHORT).show();
+
+        bleScannerHelper.startScan(this, (device, deviceName, rssi, result) -> {
+            runOnUiThread(() -> {
+                if (detectedDialog != null && detectedDialog.isShowing()) return;
+
+                detectedDialog = new androidx.appcompat.app.AlertDialog.Builder(MainActivity.this)
+                        .setTitle("Nearby Tether Device Detected! Tap to Locate")
+                        .setMessage("Found: " + deviceName + "\nSignal: " + rssi + " dBm")
+                        .setPositiveButton("Locate Device", (dialog, which) -> {
+                            if (bleScannerHelper != null) {
+                                bleScannerHelper.stopScan(MainActivity.this);
+                            }
+                            Intent intent = new Intent(MainActivity.this, BleRadarActivity.class);
+                            intent.putExtra("EXTRA_DEVICE_ADDRESS", device.getAddress());
+                            intent.putExtra("EXTRA_DEVICE_NAME", deviceName);
+                            startActivity(intent);
+                        })
+                        .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                        .setCancelable(true)
+                        .create();
+                detectedDialog.show();
+            });
+        });
     }
 
     @Override

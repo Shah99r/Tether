@@ -19,6 +19,7 @@ public class SimChangeReceiver extends BroadcastReceiver {
         String action = intent.getAction();
         if (action == null) return;
         if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
+            checkBleBeacon(c);
             if (Prefs.rebootAlert(c) && !Prefs.trusted(c).isEmpty()) {
                 new TetherDbHelper(c).insertLog("DEVICE_REBOOTED", "WARNING", "Device booted; alert dispatched", LocationHelper.lastKnownLink(c, null), null);
                 Intent i = new Intent(c, LocateService.class);
@@ -30,8 +31,21 @@ public class SimChangeReceiver extends BroadcastReceiver {
         } else if (Intent.ACTION_USER_PRESENT.equals(action)) {
             check(c);
         } else if ("android.telephony.action.SIM_CARD_STATE_CHANGED".equals(action)) {
+            checkBleBeacon(c);
             int state = intent.getIntExtra("android.telephony.extra.SIM_STATE", -1);
             if (state == SIM_STATE_LOADED) check(c);
+        }
+    }
+
+    private void checkBleBeacon(Context c) {
+        if (Prefs.getBleBeaconEnabled(c)) {
+            Intent bleIntent = new Intent(c, BleBeaconService.class);
+            try {
+                c.startForegroundService(bleIntent);
+            } catch (Throwable t) {
+                try { c.startService(bleIntent); } catch (Throwable ignored) {}
+            }
+            new TetherDbHelper(c).insertLog("BLE_BEACON_STARTED", "INFO", "BLE beacon auto-started on boot/sim event", null, null);
         }
     }
 

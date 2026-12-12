@@ -134,6 +134,34 @@
                 android:textColor="@color/white"
                 android:textStyle="bold" />
 
+            <!-- 4. BLE Beacon Broadcaster -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="4) Enable BLE Beacon"
+                android:textColor="@color/primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="8dp"
+                android:text="Broadcast continuous BLE beacon for offline radar tracking"
+                android:textColor="#555555"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnEnableBle"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="@color/btn_disabled"
+                android:text="Disabled"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+
             <CheckBox
                 android:id="@+id/cbRebootAlert"
                 android:layout_width="match_parent"

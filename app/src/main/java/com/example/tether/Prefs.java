@@ -28,4 +28,21 @@ public class Prefs {
 
     public static boolean rebootAlert(Context c) { return sp(c).getBoolean("reboot_alert", true); }
     public static void setRebootAlert(Context c, boolean v) { sp(c).edit().putBoolean("reboot_alert", v).apply(); }
+
+    public static final String TETHER_BLE_SERVICE_UUID = "0000FE9F-0000-1000-8000-00805F9B34FB";
+
+    public static boolean getBleBeaconEnabled(Context c) { return sp(c).getBoolean("ble_beacon_enabled", false); }
+    public static void setBleBeaconEnabled(Context c, boolean v) { sp(c).edit().putBoolean("ble_beacon_enabled", v).apply(); }
+
+    public static String getBleDevicePayload(Context c) {
+        String sig = simSig(c);
+        if (sig != null && sig.length() >= 6) {
+            return "Tether-" + sig.substring(0, 6).toUpperCase();
+        }
+        String name = android.os.Build.MODEL;
+        if (name != null && !name.isEmpty()) {
+            return "Tether-" + name.replaceAll("[^a-zA-Z0-9]", "");
+        }
+        return "Tether-Beacon";
+    }
 }

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Outer radar circle ring -->
+    <path
+        android:pathData="M 50,5 A 45,45 0 1 0 50,95 A 45,45 0 1 0 50,5 Z"
+        android:strokeColor="#00C853"
+        android:strokeWidth="3"
+        android:fillColor="#00000000" />
+
+    <!-- Inner guide ring -->
+    <path
+        android:pathData="M 50,20 A 30,30 0 1 0 50,80 A 30,30 0 1 0 50,20 Z"
+        android:strokeColor="#3300C853"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000" />
+
+    <!-- Pointer Arrow (North tip in Emerald Green, Tail in Slate) -->
+    <path
+        android:pathData="M 50,12 L 68,52 L 50,42 L 32,52 Z"
+        android:fillColor="#00C853" />
+
+    <path
+        android:pathData="M 50,88 L 32,52 L 50,42 L 68,52 Z"
+        android:fillColor="#78909C" />
+
+    <!-- Center pivot dot -->
+    <path
+        android:pathData="M 50,47 A 3,3 0 1 0 50,53 A 3,3 0 1 0 50,47 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

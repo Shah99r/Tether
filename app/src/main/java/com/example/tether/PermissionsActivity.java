@@ -3,6 +3,8 @@ package com.example.tether;
 import android.Manifest;
 import androidx.appcompat.app.AppCompatActivity;
 import android.app.admin.DevicePolicyManager;
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -24,10 +26,13 @@ public class PermissionsActivity extends AppCompatActivity {
     private static final int REQ_PERMS = 1;
     private static final int REQ_ADMIN = 2;
     private static final int REQ_BG_LOC = 3;
+    private static final int REQ_BLE_PERMS = 4;
+    private static final int REQ_ENABLE_BT = 5;
 
     private Button btnAdmin;
     private Button btnPerms;
     private Button btnBattery;
+    private Button btnEnableBle;
 
     @Override
     protected void onCreate(Bundle s) {
@@ -42,11 +47,13 @@ public class PermissionsActivity extends AppCompatActivity {
         btnAdmin = findViewById(R.id.btnAdmin);
         btnPerms = findViewById(R.id.btnPerms);
         btnBattery = findViewById(R.id.btnBattery);
+        btnEnableBle = findViewById(R.id.btnEnableBle);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         btnAdmin.setOnClickListener(v -> requestAdmin());
         btnPerms.setOnClickListener(v -> requestPerms());
         btnBattery.setOnClickListener(v -> battery());
+        btnEnableBle.setOnClickListener(v -> requestBleBeacon());
 
         CheckBox cb = findViewById(R.id.cbRebootAlert);
         cb.setChecked(Prefs.rebootAlert(this));
@@ -62,6 +69,16 @@ public class PermissionsActivity extends AppCompatActivity {
             return;
         }
         updateStatuses();
+    }
+
+    private boolean hasBlePermissions() {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return checkSelfPermission(Manifest.permission.BLUETOOTH_ADVERTISE) == PackageManager.PERMISSION_GRANTED
+                    && checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED
+                    && checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED;
+        } else {
+            return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+        }
     }
 
     private void updateStatuses() {
@@ -85,6 +102,22 @@ public class PermissionsActivity extends AppCompatActivity {
         btnBattery.setText(batt ? R.string.btn_enabled : R.string.btn_not_enabled);
         btnBattery.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
                 getColor(batt ? R.color.accent : R.color.btn_disabled)));
+
+        boolean blePerms = hasBlePermissions();
+        boolean bleEnabled = Prefs.getBleBeaconEnabled(this);
+        if (!blePerms) {
+            btnEnableBle.setText("Permissions Missing");
+            btnEnableBle.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                    getColor(R.color.btn_disabled)));
+        } else if (bleEnabled) {
+            btnEnableBle.setText("Broadcasting");
+            btnEnableBle.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                    getColor(R.color.accent)));
+        } else {
+            btnEnableBle.setText("Disabled");
+            btnEnableBle.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                    getColor(R.color.btn_disabled)));
+        }
     }
 
     private void requestAdmin() {
@@ -136,6 +169,53 @@ public class PermissionsActivity extends AppCompatActivity {
         }
     }
 
+    private void requestBleBeacon() {
+        if (!hasBlePermissions()) {
+            if (Build.VERSION.SDK_INT >= 31) {
+                requestPermissions(new String[]{
+                        Manifest.permission.BLUETOOTH_ADVERTISE,
+                        Manifest.permission.BLUETOOTH_SCAN,
+                        Manifest.permission.BLUETOOTH_CONNECT
+                }, REQ_BLE_PERMS);
+            } else {
+                requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQ_BLE_PERMS);
+            }
+            return;
+        }
+
+        BluetoothManager bm = (BluetoothManager) getSystemService(Context.BLUETOOTH_SERVICE);
+        BluetoothAdapter btAdapter = bm != null ? bm.getAdapter() : null;
+        if (btAdapter != null && !btAdapter.isEnabled()) {
+            try {
+                Intent enableBtIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
+                startActivityForResult(enableBtIntent, REQ_ENABLE_BT);
+            } catch (Throwable t) {
+                toast("Please turn on Bluetooth");
+            }
+            return;
+        }
+
+        toggleBleBeaconService();
+    }
+
+    private void toggleBleBeaconService() {
+        boolean newState = !Prefs.getBleBeaconEnabled(this);
+        Prefs.setBleBeaconEnabled(this, newState);
+        Intent i = new Intent(this, BleBeaconService.class);
+        if (newState) {
+            try {
+                startForegroundService(i);
+            } catch (Throwable t) {
+                try { startService(i); } catch (Throwable ignored) {}
+            }
+            toast("BLE Beacon Enabled");
+        } else {
+            stopService(i);
+            toast("BLE Beacon Disabled");
+        }
+        updateStatuses();
+    }
+
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
         super.onRequestPermissionsResult(code, perms, results);
@@ -153,13 +233,43 @@ public class PermissionsActivity extends AppCompatActivity {
             updateStatuses();
         } else if (code == REQ_BG_LOC) {
             updateStatuses();
+        } else if (code == REQ_BLE_PERMS) {
+            boolean allGranted = true;
+            for (int r : results) if (r != PackageManager.PERMISSION_GRANTED) allGranted = false;
+            if (allGranted) {
+                BluetoothManager bm = (BluetoothManager) getSystemService(Context.BLUETOOTH_SERVICE);
+                BluetoothAdapter btAdapter = bm != null ? bm.getAdapter() : null;
+                if (btAdapter != null && !btAdapter.isEnabled()) {
+                    try {
+                        startActivityForResult(new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), REQ_ENABLE_BT);
+                    } catch (Throwable ignored) {}
+                } else {
+                    Prefs.setBleBeaconEnabled(this, true);
+                    Intent i = new Intent(this, BleBeaconService.class);
+                    try { startForegroundService(i); } catch (Throwable t) { startService(i); }
+                    toast("BLE Beacon Enabled");
+                }
+            } else {
+                toast("BLE permissions required for Beacon");
+            }
+            updateStatuses();
         }
     }
 
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
-        if (req == REQ_ADMIN) updateStatuses();
+        if (req == REQ_ADMIN) {
+            updateStatuses();
+        } else if (req == REQ_ENABLE_BT) {
+            if (hasBlePermissions()) {
+                Prefs.setBleBeaconEnabled(this, true);
+                Intent i = new Intent(this, BleBeaconService.class);
+                try { startForegroundService(i); } catch (Throwable t) { startService(i); }
+                toast("BLE Beacon Enabled");
+            }
+            updateStatuses();
+        }
     }
 
     private void toast(String m) { Toast.makeText(this, m, Toast.LENGTH_SHORT).show(); }
