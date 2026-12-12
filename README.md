@@ -2,7 +2,6 @@
 
 [![Download APK](https://img.shields.io/badge/Download-Latest%20APK-00C853?style=for-the-badge&logo=android&logoColor=white)](https://github.com/lota3/Tether/releases/latest)
 [![Android SDK](https://img.shields.io/badge/Android-API%2026%2B%20(8.0%2B)-07C160?style=for-the-badge&logo=android)](https://developer.android.com)
-[![License](https://img.shields.io/badge/License-MIT-blue.style=for-the-badge)](LICENSE)
 
 ---
 
