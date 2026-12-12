@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PhoneGuard</string>
+    <string name="admin_desc">Autorités de verrouillage et d\u2019effacement à distance nécessaires si votre téléphone est volé</string>
+    <string name="admin_disable_warn">Si vous désactivez PhoneGuard, le verrouillage et l\u2019effacement à distance cesseront de fonctionner. Continuer ?</string>
+    <string name="tagline_setup">Protection anti-vol — terminez la configuration</string>
+
+    <string name="hint_pin">PIN de protection (au moins 6 chiffres)</string>
+    <string name="hint_pin_repeat">Répéter le PIN</string>
+    <string name="hint_trusted">Numéro de confiance (avec indicatif pays)</string>
+    <string name="btn_save">1) Enregistrer PIN et numéro</string>
+    <string name="btn_admin">2) Activer l\u2019admin de l\u2019appareil (verrouillage/effacement à distance)</string>
+    <string name="btn_perms">3) Accorder les permissions (SMS, localisation, téléphone, notifications)</string>
+    <string name="btn_battery">4) Exclure de l\u2019optimisation de batterie</string>
+    <string name="help_commands">📱 Commandes SMS (préfixées par votre PIN) :\n\n• PIN locate → répond avec un lien de carte\n• PIN alarm → sirène puissante même en mode silencieux\n• PIN stop → arrête la sirène\n• PIN lock 1234 → verrouille l\u2019écran (+ nouveau code optionnel)\n• PIN wipe → réinitialisation d\u2019usine\n• PIN photo → selfie avec la caméra frontale\n• PIN info → rapport batterie, SIM et réseau\n• PIN hide → masque l\u2019icône de l\u2019appli\n• PIN show → restaure l\u2019icône de l\u2019appli\n• PIN ring → profil de sonnerie normal\n\n⚠ Si la carte SIM change, une alerte SMS automatique est envoyée à votre numéro de confiance.\n⚠ 3 tentatives de PIN erroné déclenchent aussi une alerte.\n\nLes commandes turques fonctionnent aussi : konum, alarm, durdur, kilit, sil, foto, bilgi, gizle, ac, ses.</string>
+
+    <string name="err_pin_short">Le PIN doit contenir au moins 6 chiffres</string>
+    <string name="err_pin_mismatch">Les PIN ne correspondent pas</string>
+    <string name="err_trusted_missing">Numéro de confiance requis</string>
+    <string name="msg_saved">✔ Enregistré. Signature SIM mise à jour.</string>
+    <string name="msg_admin_active">Admin déjà activé ✔</string>
+    <string name="admin_explanation">Nécessaire pour verrouiller et réinitialiser à distance si le téléphone est volé.</string>
+    <string name="msg_battery_already">Déjà exclu ✔</string>
+    <string name="msg_battery_manual">Veuillez l\u2019autoriser manuellement dans les paramètres</string>
+    <string name="msg_perms_ok">Toutes les permissions accordées ✔</string>
+    <string name="msg_perms_denied">Certaines permissions refusées — activez-les dans les paramètres</string>
+
+    <string name="status_title">ÉTAT</string>
+    <string name="status_pin">• PIN : %s</string>
+    <string name="status_trusted">• Numéro de confiance : %s</string>
+    <string name="status_admin">• Admin appareil : %s</string>
+    <string name="status_sms">• Permission SMS : %s</string>
+    <string name="status_location">• Permission localisation : %s</string>
+    <string name="status_bgloc">• Localisation en arrière-plan : %s</string>
+    <string name="status_battery">• Optimisation batterie : %s</string>
+    <string name="status_simsig">• Signature SIM : %s</string>
+    <string name="val_ok">✔</string>
+    <string name="val_notset">❌ non défini</string>
+    <string name="val_missing">❌ manquant</string>
+    <string name="val_active">✔ actif</string>
+    <string name="val_disabled">❌ désactivé</string>
+    <string name="val_off_bg">❌ désactivée (requise pour la localisation lors d\u2019un changement de SIM)</string>
+    <string name="val_exempt">✔ exempté</string>
+    <string name="val_pending">en attente de configuration</string>
+
+    <string name="pin_screen_title">PhoneGuard verrouillé</string>
+    <string name="hint_enter_pin">Saisir le PIN</string>
+    <string name="btn_unlock">Déverrouiller</string>
+    <string name="wrong_pin_fmt">PIN incorrect (%1$d/%2$d)</string>
+
+    <string name="alarm_title_big">🚨 SIRÈNE EN COURS 🚨</string>
+    <string name="alarm_hint">Saisissez votre PIN pour l\u2019arrêter</string>
+    <string name="btn_stop_siren">ARRÊTER LA SIRÈNE</string>
+
+    <string name="ch_service_name">Services PhoneGuard</string>
+    <string name="ch_alert_name">Alarmes et avertissements</string>
+    <string name="notif_alarm">SIRÈNE ACTIVE — envoyez « PIN stop » pour couper</string>
+    <string name="notif_locate_title">Localisation</string>
+    <string name="notif_locating">Traitement d\u2019une demande de localisation à distance</string>
+    <string name="notif_locate_silent_text">Changement de SIM — signalement de la position</string>
+    <string name="notif_photo">Prise d\u2019une photo de sécurité</string>
+
+    <string name="sms_locate_cmd">📍 Position : %1$s\nHeure : %2$s</string>
+    <string name="sms_locate_sim">⚠️ SIM CHANGÉE ! Position : %1$s\nHeure : %2$s</string>
+    <string name="sms_no_permission">Permission de localisation absente</string>
+    <string name="sms_no_fix">Impossible d\u2019obtenir la position</string>
+    <string name="sms_sim_alert">🚨 PhoneGuard : la carte SIM a été remplacée !\nNouvel opérateur : %1$s\nLigne : %2$s\nUn SMS de position suivra.</string>
+    <string name="sms_wrong_sms">🚨 ALERTE : Votre téléphone a reçu 3 fois des commandes à distance avec un mauvais PIN !\nNuméro demandeur : %1$s\nLocalisation en cours…</string>
+    <string name="sms_intruder_app">🚨 PhoneGuard : quelqu\u2019un tenant votre téléphone a saisi 3 fois un mauvais PIN ! Une photo sera prise…</string>
+    <string name="sms_alarm_on">🔔 SIRÈNE DÉMARRÉE ! Envoyez PIN stop pour l\u2019arrêter.</string>
+    <string name="sms_alarm_off">✅ Sirène arrêtée.</string>
+    <string name="sms_lock_ok">🔒 Écran verrouillé.</string>
+    <string name="sms_wipe_start">💣 Réinitialisation d\u2019usine en cours…</string>
+    <string name="sms_admin_off">❌ Admin de l\u2019appareil désactivé !</string>
+    <string name="sms_photo_started">📸 Photo par caméra frontale en cours ; votre numéro de confiance recevra le résultat.</string>
+    <string name="sms_hidden">🙈 Appli masquée. Pour la restaurer envoyez : PIN show</string>
+    <string name="sms_shown">👁 Appli restaurée sur l\u2019écran d\u2019accueil.</string>
+    <string name="sms_ring_ok">🔊 Sonnerie remise en normal.</string>
+
+    <string name="info_header">ℹ Infos PhoneGuard\n</string>
+    <string name="info_model">Modèle : %s</string>
+    <string name="info_battery">Batterie : %s</string>
+    <string name="info_carrier">Opérateur : %s</string>
+    <string name="info_line">Ligne : %s</string>
+    <string name="info_airplane">Mode avion : %s</string>
+    <string name="info_admin">Admin appareil : %s</string>
+    <string name="word_unknown">inconnu</string>
+    <string name="word_on">ACTIVÉ</string>
+    <string name="word_off">DÉSACTIVÉ</string>
+
+    <string name="photo_result_fmt">📸 PhoneGuard : %s</string>
+    <string name="photo_saved">Photo enregistrée : %s</string>
+    <string name="photo_failed">Impossible d\u2019enregistrer la photo</string>
+    <string name="camera_error">Caméra indisponible : %s</string>
+    <string name="no_front_camera">Pas de caméra frontale</string>
+    <string name="sms_shutdown">⚠️ PhoneGuard : ce téléphone est en cours d\u2019extinction !\nDernière position : %s</string>
+    <string name="sms_reboot_fmt">🔄 Téléphone redémarré ! Position : %1$s\nHeure : %2$s</string>
+    <string name="lbl_reboot_alert">Alerte SMS lorsque le téléphone est éteint ou redémarré</string>
+</resources>

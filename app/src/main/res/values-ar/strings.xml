@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PhoneGuard</string>
+    <string name="admin_desc">صلاحيات القفل والمسح عن بُعد اللازمة إذا سُرق هاتفك</string>
+    <string name="admin_disable_warn">إذا عطّلت PhoneGuard فل يعمل القفل أو المسح عن بعد. هل تريد المتابعة؟</string>
+    <string name="tagline_setup">حماية من السرقة — أكمل الإعداد</string>
+
+    <string name="hint_pin">رمز الحماية PIN (٦ أرقام على الأقل)</string>
+    <string name="hint_pin_repeat">أعد إدخال الرمز</string>
+    <string name="hint_trusted">الرقم الموثوق (مع رمز الدولة)</string>
+    <string name="btn_save">١) حفظ الرمز والرقم</string>
+    <string name="btn_admin">٢) تشغيل مسؤول الجهاز (قفل/مسح عن بُعد)</string>
+    <string name="btn_perms">٣) منح الأذونات (الرسائل، الموقع، الهاتف، الإشعارات)</string>
+    <string name="btn_battery">٤) استثناء من تحسين البطارية</string>
+    <string name="help_commands">📱 أوامر SMS (اكتب رمز PIN قبل كل أمر):\n\n• PIN locate → يرد برابط الخريطة\n• PIN alarm → صفارة إنذار قوية حتى في الوضع الصامت\n• PIN stop → إيقاف الإنذار\n• PIN lock 1234 → قفل الشاشة (+ كلمة مرور جديدة اختيارية)\n• PIN wipe → إعادة ضبط المصنع\n• PIN photo → صورة من الكاميرا الأمامية\n• PIN info → تقرير البطارية وSIM والشبكة\n• PIN hide → إخفاء أيقونة التطبيق\n• PIN show → استعادة أيقونة التطبيق\n• PIN ring → وضع الرنين العادي\n\n⚠ عند تغيير شريحة SIM تُرسل رسالة تنبيه تلقائية إلى رقمك الموثوق.\n⚠ ثلاث محاولات خاطئة للرمز تُطلق تنبيهاً أيضاً.\n\nالأوامر التركية تعمل أيضاً: konum, alarm, durdur, kilit, sil, foto, bilgi, gizle, ac, ses.</string>
+
+    <string name="err_pin_short">يجب أن يكون الرمز ٦ أرقام على الأقل</string>
+    <string name="err_pin_mismatch">الرمزان غير متطابقين</string>
+    <string name="err_trusted_missing">الرقم الموثوق مطلوب</string>
+    <string name="msg_saved">✔ تم الحفظ. تم تحديث بصمة SIM.</string>
+    <string name="msg_admin_active">مسؤول الجهاز مفعّل بالفعل ✔</string>
+    <string name="admin_explanation">مطلوب لتفعيل القفل وإعادة الضبط عن بُعد في حال سرقة الهاتف.</string>
+    <string name="msg_battery_already">مستثنى بالفعل ✔</string>
+    <string name="msg_battery_manual">يرجى السماح يدوياً من الإعدادات</string>
+    <string name="msg_perms_ok">تم منح جميع الأذونات ✔</string>
+    <string name="msg_perms_denied">رُفضت بعض الأذونات — فعّلها من الإعدادات</string>
+
+    <string name="status_title">الحالة</string>
+    <string name="status_pin">• الرمز: %s</string>
+    <string name="status_trusted">• الرقم الموثوق: %s</string>
+    <string name="status_admin">• مسؤول الجهاز: %s</string>
+    <string name="status_sms">• إذن الرسائل: %s</string>
+    <string name="status_location">• إذن الموقع: %s</string>
+    <string name="status_bgloc">• الموقع بالخلفية: %s</string>
+    <string name="status_battery">• تحسين البطارية: %s</string>
+    <string name="status_simsig">• بصمة SIM: %s</string>
+    <string name="val_ok">✔</string>
+    <string name="val_notset">❌ غير مضبوط</string>
+    <string name="val_missing">❌ ناقص</string>
+    <string name="val_active">✔ مفعّل</string>
+    <string name="val_disabled">❌ متوقف</string>
+    <string name="val_off_bg">❌ متوقف (لازم لتحديد الموقع عند تغيير SIM)</string>
+    <string name="val_exempt">✔ مستثنى</string>
+    <string name="val_pending">بانتظار الإعداد</string>
+
+    <string name="pin_screen_title">PhoneGuard مقفل</string>
+    <string name="hint_enter_pin">أدخل الرمز</string>
+    <string name="btn_unlock">فتح</string>
+    <string name="wrong_pin_fmt">رمز خاطئ (%1$d/%2$d)</string>
+
+    <string name="alarm_title_big">🚨 الإنذار يعمل 🚨</string>
+    <string name="alarm_hint">أدخل رمزك لإيقافه</string>
+    <string name="btn_stop_siren">إيقاف الإنذار</string>
+
+    <string name="ch_service_name">خدمات PhoneGuard</string>
+    <string name="ch_alert_name">الإنذارات والتحذيرات</string>
+    <string name="notif_alarm">الإنذار يعمل — أرسل «PIN stop» للإيقاف</string>
+    <string name="notif_locate_title">جاري تحديد الموقع</string>
+    <string name="notif_locating">معالجة طلب موقع عن بُعد</string>
+    <string name="notif_locate_silent_text">تغيير SIM — جاري الإبلاغ عن الموقع</string>
+    <string name="notif_photo">جاري التقاط صورة أمنية</string>
+
+    <string name="sms_locate_cmd">📍 الموقع: %1$s\nالوقت: %2$s</string>
+    <string name="sms_locate_sim">⚠️ تغيّرت شريحة SIM! الموقع: %1$s\nالوقت: %2$s</string>
+    <string name="sms_no_permission">لا يوجد إذن للموقع</string>
+    <string name="sms_no_fix">تعذر تحديد الموقع</string>
+    <string name="sms_sim_alert">🚨 PhoneGuard: تم استبدال شريحة SIM!\nالمشغل الجديد: %1$s\nالخط: %2$s\nستصل رسالة بالموقع لاحقاً.</string>
+    <string name="sms_wrong_sms">🚨 تنبيه: تلقى هاتفك أوامر عن بعد ٣ مرات برمز خاطئ!\nالرقم الطالب: %1$s\nجاري تحديد الموقع…</string>
+    <string name="sms_intruder_app">🚨 PhoneGuard: شخص بحوزته هاتفك أدخل رمزاً خاطئاً ٣ مرات! ستُلتقط صورة…</string>
+    <string name="sms_alarm_on">🔔 بدأ الإنذار! أرسل PIN stop لإيقافه.</string>
+    <string name="sms_alarm_off">✅ تم إيقاف الإنذار.</string>
+    <string name="sms_lock_ok">🔒 تم قفل الشاشة.</string>
+    <string name="sms_wipe_start">💣 جاري بدء إعادة ضبط المصنع…</string>
+    <string name="sms_admin_off">❌ مسؤول الجهاز معطّل!</string>
+    <string name="sms_photo_started">📸 جاري التقاط صورة بالكاميرا الأمامية؛ سيوصلت النتيجة إلى رقمك الموثوق.</string>
+    <string name="sms_hidden">🙈 تم إخفاء التطبيق. لاستعادته أرسل: PIN show</string>
+    <string name="sms_shown">👁 عاد التطبيق إلى الشاشة الرئيسية.</string>
+    <string name="sms_ring_ok">🔊 تم ضبط الرنين على الوضع العادي.</string>
+
+    <string name="info_header">ℹ معلومات PhoneGuard\n</string>
+    <string name="info_model">الطراز: %s</string>
+    <string name="info_battery">البطارية: %s</string>
+    <string name="info_carrier">المشغل: %s</string>
+    <string name="info_line">الخط: %s</string>
+    <string name="info_airplane">وضع الطيران: %s</string>
+    <string name="info_admin">مسؤول الجهاز: %s</string>
+    <string name="word_unknown">غير معروف</string>
+    <string name="word_on">مفعّل</string>
+    <string name="word_off">متوقف</string>
+
+    <string name="photo_result_fmt">📸 PhoneGuard: %s</string>
+    <string name="photo_saved">تم حفظ الصورة: %s</string>
+    <string name="photo_failed">تعذر حفظ الصورة</string>
+    <string name="camera_error">الكاميرا غير متاحة: %s</string>
+    <string name="no_front_camera">لا توجد كاميرا أمامية</string>
+    <string name="sms_shutdown">⚠️ PhoneGuard: يتم إيقاف تشغيل هذا الهاتف!\nآخر موقع: %s</string>
+    <string name="sms_reboot_fmt">🔄 تمت إعادة تشغيل الهاتف! الموقع: %1$s\nالوقت: %2$s</string>
+    <string name="lbl_reboot_alert">تنبيه SMS عند إيقاف الهاتف أو إعادة تشغيله</string>
+</resources>

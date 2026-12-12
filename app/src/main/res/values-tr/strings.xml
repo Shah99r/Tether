@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PhoneGuard</string>
+    <string name="admin_desc">Telefonunuz çalınırsa uzaktan kilitleme ve silme yetkileri</string>
+    <string name="admin_disable_warn">Koruma Kam devre dışı kalırsa uzaktan kilitleme ve silme çalışmaz. Devam edilsin mi?</string>
+    <string name="tagline_setup">Çalınma önleme sistemi — kurulumu tamamlayın</string>
+
+    <string name="hint_pin">Koruma PIN kodu (en az 6 hane)</string>
+    <string name="hint_pin_repeat">PIN tekrar</string>
+    <string name="hint_trusted">Güvenilir numara (+90 ile)</string>
+    <string name="btn_save">1) PIN ve Numarayı Kaydet</string>
+    <string name="btn_admin">2) Cihaz Yöneticisini Etkinleştir (uzaktan kilit/silme)</string>
+    <string name="btn_perms">3) İzinleri Ver (SMS, Konum, Telefon, Bildirim)</string>
+    <string name="btn_battery">4) Pil Optimizasyonundan Muaf Tut</string>
+    <string name="help_commands">📱 SMS Komutları (başına PIN yazın):\n\n• PIN konum → harita linkiyle konum döner\n• PIN alarm → sessiz modda bile siren başlatır\n• PIN durdur → sireni kapatır\n• PIN kilit 1234 → ekranı kilitler (+ opsiyonel yeni şifre)\n• PIN sil → fabrika ayarlarına döner\n• PIN foto → ön kamera fotoğrafı çeker\n• PIN bilgi → batarya, SIM, şebeke raporu\n• PIN gizle → uygulama ikonunu gizler\n• PIN ac → uygulamayı geri getirir\n• PIN ses → zil profilini normale alır\n\n⚠ SIM kart değişirse güvenilir numaranıza otomatik uyarı SMS\u2019i gider.\n⚠ 3 kez yanlış PIN de alarm üretir.\n\nİngilizce komutlar da geçerlidir: locate, alarm, stop, lock, wipe, photo, info, hide, show, ring.</string>
+
+    <string name="err_pin_short">PIN en az 6 hane olmalı</string>
+    <string name="err_pin_mismatch">PIN\u2019ler uyuşmuyor</string>
+    <string name="err_trusted_missing">Güvenilir numara gerekli</string>
+    <string name="msg_saved">✔ Kaydedildi. SIM imzası güncellendi.</string>
+    <string name="msg_admin_active">Cihaz yöneticisi zaten aktif ✔</string>
+    <string name="admin_explanation">Telefon çalınması durumunda uzaktan kilitleme ve fabrika ayarlarına dönme için gereklidir.</string>
+    <string name="msg_battery_already">Zaten muaf ✔</string>
+    <string name="msg_battery_manual">Lütfen ayarlardan manuel olarak izin verin</string>
+    <string name="msg_perms_ok">İzinler tamam ✔</string>
+    <string name="msg_perms_denied">Bazı izinler reddedildi — ayarlardan açın</string>
+
+    <string name="status_title">DURUM</string>
+    <string name="status_pin">• PIN: %s</string>
+    <string name="status_trusted">• Güvenilir numara: %s</string>
+    <string name="status_admin">• Cihaz yöneticisi: %s</string>
+    <string name="status_sms">• SMS izni: %s</string>
+    <string name="status_location">• Konum izni: %s</string>
+    <string name="status_bgloc">• Arka plan konumu: %s</string>
+    <string name="status_battery">• Pil optimizasyonu: %s</string>
+    <string name="status_simsig">• SIM imzası: %s</string>
+    <string name="val_ok">✔</string>
+    <string name="val_notset">❌ ayarlanmadı</string>
+    <string name="val_missing">❌ eksik</string>
+    <string name="val_active">✔ aktif</string>
+    <string name="val_disabled">❌ kapalı</string>
+    <string name="val_off_bg">❌ kapalı (SIM değişim konumu için şart)</string>
+    <string name="val_exempt">✔ muaf</string>
+    <string name="val_pending">kayıt bekleniyor</string>
+
+    <string name="pin_screen_title">Koruma Kam kilidi</string>
+    <string name="hint_enter_pin">PIN girin</string>
+    <string name="btn_unlock">Aç</string>
+    <string name="wrong_pin_fmt">Yanlış PIN (%1$d/%2$d)</string>
+
+    <string name="alarm_title_big">🚨 SİREN ÇALIYOR 🚨</string>
+    <string name="alarm_hint">Kapatmak için PIN girin</string>
+    <string name="btn_stop_siren">SİREN DURDUR</string>
+
+    <string name="ch_service_name">Koruma Kam servisleri</string>
+    <string name="ch_alert_name">Alarm ve uyarılar</string>
+    <string name="notif_alarm">SİREN ÇALIYOR — kapatmak için “PIN durdur” gönderin</string>
+    <string name="notif_locate_title">Konum aranıyor</string>
+    <string name="notif_locating">Uzaktan konum isteği işleniyor</string>
+    <string name="notif_locate_silent_text">SIM değişikliği — konum bildiriliyor</string>
+    <string name="notif_photo">Güvenlik fotoğrafı alınıyor</string>
+
+    <string name="sms_locate_cmd">📍 Konum: %1$s\nZaman: %2$s</string>
+    <string name="sms_locate_sim">⚠️ SIM DEĞİŞTİ! Konum: %1$s\nZaman: %2$s</string>
+    <string name="sms_no_permission">Konum izni yok</string>
+    <string name="sms_no_fix">Konum alınamadı</string>
+    <string name="sms_sim_alert">🚨 Koruma Kam: SIM kart değiştirildi!\nYeni operatör: %1$s\nHat: %2$s\nKonum SMS\u2019i ayrıca gönderilecek.</string>
+    <string name="sms_wrong_sms">🚨 DİKKAT: Telefonunuza 3 kez yanlış PIN ile uzaktan komut gönderildi!\nİstek gelen numara: %1$s\nKonum belirleniyor…</string>
+    <string name="sms_intruder_app">🚨 Koruma Kam: Telefonunuza sahip biri uygulamaya 3 kez yanlış PIN girdi! Fotoğraf alınacak…</string>
+    <string name="sms_alarm_on">🔔 SİREN BAŞLADI! Kapatmak için: PIN durdur</string>
+    <string name="sms_alarm_off">✅ Siren durduruldu.</string>
+    <string name="sms_lock_ok">🔒 Ekran kilitlendi.</string>
+    <string name="sms_wipe_start">💣 Fabrika ayarlarına dönülüyor…</string>
+    <string name="sms_admin_off">❌ Cihaz yöneticisi kapalı!</string>
+    <string name="sms_photo_started">📸 Ön kamera fotoğrafı alınıyor; sonuç güvenilir numaraya bildirilecek.</string>
+    <string name="sms_hidden">🙈 Uygulama gizlendi. Açmak için: PIN ac</string>
+    <string name="sms_shown">👁 Uygulama menüye geri getirildi.</string>
+    <string name="sms_ring_ok">🔊 Ses profili normale alındı.</string>
+
+    <string name="info_header">ℹ Koruma Kam Bilgi\n</string>
+    <string name="info_model">Model: %s</string>
+    <string name="info_battery">Batarya: %s</string>
+    <string name="info_carrier">Operatör: %s</string>
+    <string name="info_line">Hat: %s</string>
+    <string name="info_airplane">Uçuş modu: %s</string>
+    <string name="info_admin">Cihaz yöneticisi: %s</string>
+    <string name="word_unknown">bilinmiyor</string>
+    <string name="word_on">AÇIK</string>
+    <string name="word_off">KAPALI</string>
+
+    <string name="photo_result_fmt">📸 Koruma Kam: %s</string>
+    <string name="photo_saved">Fotoğraf kaydedildi: %s</string>
+    <string name="photo_failed">Fotoğraf kaydedilemedi</string>
+    <string name="camera_error">Kamera erişilemedi: %s</string>
+    <string name="no_front_camera">Ön kamera yok</string>
+    <string name="sms_shutdown">⚠️ Koruma: Bu telefon kapatılıyor!\nSon konum: %s</string>
+    <string name="sms_reboot_fmt">🔄 Telefon yeniden başlatıldı! Konum: %1$s\nZaman: %2$s</string>
+    <string name="lbl_reboot_alert">Telefon kapatıldığında veya yeniden başlatıldığında SMS uyarısı</string>
+</resources>

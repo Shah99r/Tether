@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PhoneGuard</string>
+    <string name="admin_desc">Autoridades de bloqueo y borrado remoto necesarias si roban su teléfono</string>
+    <string name="admin_disable_warn">Si desactiva PhoneGuard, el bloqueo y borrado remoto dejarán de funcionar. ¿Continuar?</string>
+    <string name="tagline_setup">Protección antirrobo — complete la configuración</string>
+
+    <string name="hint_pin">PIN de protección (mínimo 6 dígitos)</string>
+    <string name="hint_pin_repeat">Repita el PIN</string>
+    <string name="hint_trusted">Número de confianza (con código de país)</string>
+    <string name="btn_save">1) Guardar PIN y número</string>
+    <string name="btn_admin">2) Activar administrador del dispositivo (bloqueo/borrado remoto)</string>
+    <string name="btn_perms">3) Conceder permisos (SMS, ubicación, teléfono, notificaciones)</string>
+    <string name="btn_battery">4) Excluir de la optimización de batería</string>
+    <string name="help_commands">📱 Comandos SMS (anteponga su PIN):\n\n• PIN locate → responde con un enlace del mapa\n• PIN alarm → sirena fuerte incluso en silencio\n• PIN stop → detiene la sirena\n• PIN lock 1234 → bloquea la pantalla (+ contraseña nueva opcional)\n• PIN wipe → restablecimiento de fábrica\n• PIN photo → selfie con cámara frontal\n• PIN info → informe de batería, SIM y red\n• PIN hide → oculta el icono de la app\n• PIN show → restaura el icono de la app\n• PIN ring → perfil de timbre normal\n\n⚠ Si cambia la SIM, se envía una alerta automática a su número de confianza.\n⚠ 3 intentos de PIN incorrecto también generan alerta.\n\nLos comandos en turco también funcionan: konum, alarm, durdur, kilit, sil, foto, bilgi, gizle, ac, ses.</string>
+
+    <string name="err_pin_short">El PIN debe tener al menos 6 dígitos</string>
+    <string name="err_pin_mismatch">Los PIN no coinciden</string>
+    <string name="err_trusted_missing">Se requiere número de confianza</string>
+    <string name="msg_saved">✔ Guardado. Firma SIM actualizada.</string>
+    <string name="msg_admin_active">Administrador ya activado ✔</string>
+    <string name="admin_explanation">Necesario para bloquear y restablecer de fábrica a distancia si roban el teléfono.</string>
+    <string name="msg_battery_already">Ya está excluida ✔</string>
+    <string name="msg_battery_manual">Permítalo manualmente desde Ajustes</string>
+    <string name="msg_perms_ok">Todos los permisos concedidos ✔</string>
+    <string name="msg_perms_denied">Algunos permisos fueron denegados — actívelos en Ajustes</string>
+
+    <string name="status_title">ESTADO</string>
+    <string name="status_pin">• PIN: %s</string>
+    <string name="status_trusted">• Número de confianza: %s</string>
+    <string name="status_admin">• Administrador: %s</string>
+    <string name="status_sms">• Permiso SMS: %s</string>
+    <string name="status_location">• Permiso de ubicación: %s</string>
+    <string name="status_bgloc">• Ubicación en segundo plano: %s</string>
+    <string name="status_battery">• Optimización de batería: %s</string>
+    <string name="status_simsig">• Firma SIM: %s</string>
+    <string name="val_ok">✔</string>
+    <string name="val_notset">❌ sin configurar</string>
+    <string name="val_missing">❌ falta</string>
+    <string name="val_active">✔ activo</string>
+    <string name="val_disabled">❌ desactivado</string>
+    <string name="val_off_bg">❌ apagado (necesario para ubicación al cambiar SIM)</string>
+    <string name="val_exempt">✔ exento</string>
+    <string name="val_pending">esperando configuración</string>
+
+    <string name="pin_screen_title">PhoneGuard bloqueado</string>
+    <string name="hint_enter_pin">Introduzca el PIN</string>
+    <string name="btn_unlock">Desbloquear</string>
+    <string name="wrong_pin_fmt">PIN incorrecto (%1$d/%2$d)</string>
+
+    <string name="alarm_title_big">🚨 SIRENA ACTIVA 🚨</string>
+    <string name="alarm_hint">Introduzca su PIN para detenerla</string>
+    <string name="btn_stop_siren">DETENER SIRENA</string>
+
+    <string name="ch_service_name">Servicios de PhoneGuard</string>
+    <string name="ch_alert_name">Alarmas y avisos</string>
+    <string name="notif_alarm">SIRENA ACTIVA — envíe “PIN stop” para silenciar</string>
+    <string name="notif_locate_title">Localizando</string>
+    <string name="notif_locating">Procesando solicitud remota de ubicación</string>
+    <string name="notif_locate_silent_text">Cambio de SIM — informando ubicación</string>
+    <string name="notif_photo">Tomando foto de seguridad</string>
+
+    <string name="sms_locate_cmd">📍 Ubicación: %1$s\nHora: %2$s</string>
+    <string name="sms_locate_sim">⚠️ ¡SIM CAMBIADA! Ubicación: %1$s\nHora: %2$s</string>
+    <string name="sms_no_permission">Sin permiso de ubicación</string>
+    <string name="sms_no_fix">No se pudo obtener la ubicación</string>
+    <string name="sms_sim_alert">🚨 PhoneGuard: ¡la tarjeta SIM fue reemplazada!\nNuevo operador: %1$s\nLínea: %2$s\nSeguirá un SMS con la ubicación.</string>
+    <string name="sms_wrong_sms">🚨 AVISO: ¡Su teléfono recibió comandos remotos 3 veces con PIN incorrecto!\nNúmero solicitante: %1$s\nObteniendo ubicación…</string>
+    <string name="sms_intruder_app">🚨 PhoneGuard: ¡alguien con su teléfono ingresó un PIN incorrecto 3 veces! Se tomará una foto…</string>
+    <string name="sms_alarm_on">🔔 ¡SIRENA INICIADA! Envíe PIN stop para apagarla.</string>
+    <string name="sms_alarm_off">✅ Sirena detenida.</string>
+    <string name="sms_lock_ok">🔒 Pantalla bloqueada.</string>
+    <string name="sms_wipe_start">💣 Iniciando restablecimiento de fábrica…</string>
+    <string name="sms_admin_off">¡❌ Administrador del dispositivo desactivado!</string>
+    <string name="sms_photo_started">📸 Tomando foto con cámara frontal; su número de confianza recibirá el resultado.</string>
+    <string name="sms_hidden">🙈 App oculta. Para restaurarla envíe: PIN show</string>
+    <string name="sms_shown">👁 App restaurada en la pantalla de inicio.</string>
+    <string name="sms_ring_ok">🔊 Timbre establecido en normal.</string>
+
+    <string name="info_header">ℹ Info de PhoneGuard\n</string>
+    <string name="info_model">Modelo: %s</string>
+    <string name="info_battery">Batería: %s</string>
+    <string name="info_carrier">Operador: %s</string>
+    <string name="info_line">Línea: %s</string>
+    <string name="info_airplane">Modo avión: %s</string>
+    <string name="info_admin">Administrador: %s</string>
+    <string name="word_unknown">desconocido</string>
+    <string name="word_on">ACTIVADO</string>
+    <string name="word_off">DESACTIVADO</string>
+
+    <string name="photo_result_fmt">📸 PhoneGuard: %s</string>
+    <string name="photo_saved">Foto guardada: %s</string>
+    <string name="photo_failed">No se pudo guardar la foto</string>
+    <string name="camera_error">Cámara no disponible: %s</string>
+    <string name="no_front_camera">Sin cámara frontal</string>
+    <string name="sms_shutdown">⚠️ PhoneGuard: ¡este teléfono se está apagando!\nÚltima ubicación: %s</string>
+    <string name="sms_reboot_fmt">🔄 ¡Teléfono reiniciado! Ubicación: %1$s\nHora: %2$s</string>
+    <string name="lbl_reboot_alert">Alerta SMS cuando el teléfono se apaga o se reinicia</string>
+</resources>

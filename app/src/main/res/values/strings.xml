@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="app_name">Tether</string>
+    <string name="admin_desc">Remote lock and wipe authorities needed if your phone is stolen</string>
+    <string name="admin_disable_warn">If you disable Tether, remote locking and wiping will stop working. Continue?</string>
+    <string name="tagline_setup">Track and control your phone remotely.</string>
+
+    <string name="hint_pin">Protection PIN (at least 6 digits)</string>
+    <string name="hint_pin_repeat">Repeat PIN</string>
+    <string name="hint_trusted">Trusted number (with country code)</string>
+    <string name="btn_save">Save PIN &amp; number</string>
+    <string name="btn_admin">1) Enable Device Admin</string>
+    <string name="btn_perms">2) Grant permissions (SMS, Location)</string>
+    <string name="btn_battery">3) Exclude from battery optimization</string>
+    <string name="help_commands">📱 SMS commands (prefix each with your PIN):\n\n• PIN locate → replies with a map link\n• PIN alarm → loud siren even in silent mode\n• PIN stop → stops the siren\n• PIN lock 1234 → locks screen (+ optional new passcode)\n• PIN wipe → factory reset\n• PIN photo → takes a front-camera selfie\n• PIN info → battery, SIM &amp; network report\n• PIN hide → hides the app icon\n• PIN show → restores the app icon\n• PIN ring → normal ringer profile\n\n⚠ If the SIM card changes, an automatic alert SMS goes to your trusted number.\n⚠ 3 wrong PIN attempts also raise an alert.\n\n</string>
+
+    <string name="err_pin_short">PIN must be at least 6 digits</string>
+    <string name="err_pin_mismatch">PINs do not match</string>
+    <string name="err_trusted_missing">Trusted number is required</string>
+    <string name="msg_saved">✔ Saved. SIM signature updated.</string>
+    <string name="msg_admin_active">Device admin is already enabled ✔</string>
+    <string name="admin_explanation">Required for remote locking and factory reset if the phone is stolen.</string>
+    <string name="msg_battery_already">Already excluded ✔</string>
+    <string name="msg_battery_manual">Please allow it manually from Settings</string>
+    <string name="msg_perms_ok">All permissions granted ✔</string>
+    <string name="msg_perms_denied">Some permissions were denied — enable them from Settings</string>
+
+    <string name="status_title">STATUS</string>
+    <string name="status_pin">• PIN: %s</string>
+    <string name="status_trusted">• Trusted number: %s</string>
+    <string name="status_admin">• Device admin: %s</string>
+    <string name="status_sms">• SMS permission: %s</string>
+    <string name="status_location">• Location permission: %s</string>
+    <string name="status_bgloc">• Background location: %s</string>
+    <string name="status_battery">• Battery optimization: %s</string>
+    <string name="status_simsig">• SIM signature: %s</string>
+    <string name="val_ok">✔</string>
+    <string name="val_notset">❌ not set</string>
+    <string name="val_missing">❌ missing</string>
+    <string name="val_active">✔ enabled</string>
+    <string name="val_disabled">❌ disabled</string>
+    <string name="val_off_bg">❌ off (needed for SIM-change location)</string>
+    <string name="val_exempt">✔ exempted</string>
+    <string name="val_pending">waiting for setup</string>
+
+    <string name="pin_screen_title">Tether locked</string>
+    <string name="hint_enter_pin">Enter PIN</string>
+    <string name="btn_unlock">Unlock</string>
+    <string name="wrong_pin_fmt">Wrong PIN (%1$d/%2$d)</string>
+
+    <string name="alarm_title_big">🚨 SIREN RUNNING 🚨</string>
+    <string name="alarm_hint">Enter your PIN to stop it</string>
+    <string name="btn_stop_siren">STOP SIREN</string>
+
+    <string name="ch_service_name">Tether services</string>
+    <string name="ch_alert_name">Alarms and warnings</string>
+    <string name="notif_alarm">SIREN IS RUNNING — send “PIN stop” to silence</string>
+    <string name="notif_locate_title">Locating</string>
+    <string name="notif_locating">Processing a remote location request</string>
+    <string name="notif_locate_silent_text">SIM change — reporting location</string>
+    <string name="notif_photo">Taking a security photo</string>
+
+    <string name="sms_locate_cmd">📍 Location: %1$s\nTime: %2$s</string>
+    <string name="sms_locate_sim">⚠️ SIM CHANGED! Location: %1$s\nTime: %2$s</string>
+    <string name="sms_no_permission">Location permission missing</string>
+    <string name="sms_no_fix">Could not get a location fix</string>
+    <string name="sms_sim_alert">🚨 Tether: SIM card was replaced!\nNew carrier: %1$s\nLine: %2$s\nA location SMS will follow.</string>
+    <string name="sms_wrong_sms">🚨 WARNING: Your phone received remote commands 3 times with a wrong PIN!\nRequesting number: %1$s\nGetting location…</string>
+    <string name="sms_intruder_app">🚨 Tether: someone holding your phone entered a wrong PIN 3 times! A photo will be captured…</string>
+    <string name="sms_alarm_on">🔔 SIREN STARTED! Send PIN stop to turn it off.</string>
+    <string name="sms_alarm_off">✅ Siren stopped.</string>
+    <string name="sms_lock_ok">🔒 Screen locked.</string>
+    <string name="sms_wipe_start">💣 Factory reset starting…</string>
+    <string name="sms_admin_off">❌ Device admin is disabled!</string>
+    <string name="sms_photo_started">📸 Front camera photo is being taken; your trusted number will get the result.</string>
+    <string name="sms_hidden">🙈 App hidden. To restore send: PIN show</string>
+    <string name="sms_shown">👁 App restored to the home screen.</string>
+    <string name="sms_ring_ok">🔊 Ringer set to normal.</string>
+
+    <string name="info_header">ℹ Tether info\n</string>
+    <string name="info_model">Model: %s</string>
+    <string name="info_battery">Battery: %s</string>
+    <string name="info_carrier">Carrier: %s</string>
+    <string name="info_line">Line: %s</string>
+    <string name="info_airplane">Airplane mode: %s</string>
+    <string name="info_admin">Device admin: %s</string>
+    <string name="word_unknown">unknown</string>
+    <string name="word_on">ON</string>
+    <string name="word_off">OFF</string>
+
+    <string name="photo_result_fmt">📸 Tether: %s</string>
+    <string name="photo_saved">Photo saved: %s</string>
+    <string name="photo_failed">Photo could not be saved</string>
+    <string name="camera_error">Camera unavailable: %s</string>
+    <string name="no_front_camera">No front camera</string>
+    <string name="sms_shutdown">⚠️ Tether: this phone is being powered off!\nLast location: %s</string>
+    <string name="sms_reboot_fmt">🔄 Phone rebooted! Location: %1$s\nTime: %2$s</string>
+    <string name="lbl_reboot_alert">SMS alert when the phone is shut down or rebooted</string>
+    <string name="heading_user_manual">User Manual</string>
+    <string name="btn_set_permissions">Set Permissions</string>
+    <string name="btn_reset_pin">Reset PIN</string>
+    <string name="pin_setup_title">Create Protection PIN</string>
+    <string name="hint_new_pin">New PIN (min 6 digits)</string>
+    <string name="hint_confirm_pin">Confirm New PIN</string>
+    <string name="btn_setup_pin">Save PIN &amp; Continue</string>
+    <string name="err_pin_digits">PIN must be at least 6 digits</string>
+    <string name="permissions_title">Security Permissions &amp; Setup</string>
+    <string name="reset_pin_title">Reset Protection PIN</string>
+    <string name="hint_current_pin">Current PIN</string>
+    <string name="btn_update_pin">Update PIN</string>
+    <string name="msg_pin_updated">PIN updated successfully ✔</string>
+    <string name="err_current_pin_wrong">Current PIN is incorrect</string>
+    <string name="lbl_trusted_number">Trusted Number</string>
+    <string name="lbl_security_controls">Security Controls</string>
+    <string name="btn_back">&lt;-</string>
+    <string name="btn_enabled">Enabled</string>
+    <string name="btn_not_enabled">Not Enabled</string>
+    <string name="lbl_device_admin">Device Administrator</string>
+    <string name="lbl_app_permissions">App Permissions</string>
+    <string name="lbl_app_permissions_desc">Grant SMS, Location, and Camera permissions</string>
+    <string name="lbl_battery_optimization">Battery Optimization</string>
+    <string name="lbl_battery_optimization_desc">Exclude app from battery optimizations for reliable background monitoring</string>
+</resources>
