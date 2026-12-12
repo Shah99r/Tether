@@ -99,28 +99,5 @@ Execute anti-theft commands remotely from any phone by sending an SMS prefixed w
 
 ---
 
-## ⚙️ Building from Source
-
-### Prerequisites
-* Android Studio Jellyfish (2024.1.1) or newer
-* JDK 17
-* Android SDK Platform 34 & Build Tools 34.0.0
-
-### Build Commands
-```bash
-# Clone repository
-git clone https://github.com/lota3/Tether.git
-cd Tether
-
-# Build Debug APK
-./gradlew assembleDebug
-
-# Build Release APK
-./gradlew assembleRelease
-```
-Output APKs will be located in `app/build/outputs/apk/debug/` and `app/build/outputs/apk/release/`.
-
----
-
 ## 📄 License
 This project is licensed under the [MIT License](LICENSE).
