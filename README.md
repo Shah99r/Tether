@@ -1,12 +1,14 @@
 # 🛡️ Tether — Android Anti-Theft & Offline BLE Radar Tracking
 
-[![Download APK](https://img.shields.io/badge/Download-Latest%20APK-00C853?style=for-the-badge&logo=android&logoColor=white)](https://github.com/lota3/Tether/releases/latest)
+[![Download APK](https://img.shields.io/badge/Download-Latest%20APK-00C853?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Shah99r/Tether/releases/latest)
 [![Android SDK](https://img.shields.io/badge/Android-API%2026%2B%20(8.0%2B)-07C160?style=for-the-badge&logo=android)](https://developer.android.com)
 
 ---
 
-### 📱 Quick Download
-> **[📲 Click Here to Download Tether APK (Latest Release)](https://github.com/lota3/Tether/releases/latest/download/app-release.apk)**  
+### 📱 Quick APK Download
+
+> **[📲 Click Here to Download Latest Tether APK (GitHub Releases)](https://github.com/Shah99r/Tether/releases/latest)**  
+> **[📦 Alternative Direct Download (GitHub Releases Page)](https://github.com/Shah99r/Tether/releases)**  
 > *Directly installable on any Android phone running Android 8.0 (API 26) up to Android 14+ (API 34).*
 
 ---
@@ -66,14 +68,31 @@ Execute anti-theft commands remotely from any phone by sending an SMS prefixed w
 
 ---
 
-## 🚀 Installation & Setup
+## 🚀 Installation & Build Options
 
-### 1. Download & Install APK
-1. Open the [Download Latest Tether APK](https://github.lota3/Tether/releases/latest/download/app-release.apk) link on your Android device.
-2. If prompted, allow your browser to **Install unknown apps** in Android Settings.
-3. Tap **Install** and open Tether.
+### Option A: Download APK from GitHub Releases
+1. Open the [Tether GitHub Releases Page](https://github.com/Shah99r/Tether/releases/latest) on your Android device.
+2. Under **Assets**, tap the `.apk` file (e.g. `PhoneGuard-v1.2.apk` or `app-release.apk`) to download.
+3. If prompted, enable **"Install unknown apps"** in your browser settings.
+4. Tap **Install** and launch Tether.
 
-### 2. Initial Setup Workflow
+### Option B: Build APK Locally via Gradle / Android Studio
+If you prefer to build and install the APK directly from the source code:
+
+1. **Build Debug APK**:
+   ```bash
+   ./gradlew assembleDebug
+   ```
+   *The generated APK will be at `app/build/outputs/apk/debug/app-debug.apk`.*
+
+2. **Install onto connected device via ADB**:
+   ```bash
+   adb install app/build/outputs/apk/debug/app-debug.apk
+   ```
+
+---
+
+## ⚙️ Initial Setup Guide
 1. **Set Protection PIN**: Create a 6+ digit master PIN (required for unlocking the app and authorizing remote SMS commands).
 2. **Configure Trusted Number**: Enter a trusted phone number (including country code) to receive emergency SIM swap alerts, intruder selfie notifications, and location updates.
 3. **Grant Security Permissions**:
