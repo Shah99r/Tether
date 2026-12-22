@@ -1,0 +1,89 @@
+Tether - JUnit 4 Test Execution Results
+Student: Wasiq Ashfaq (242230)
+Test file: tests/TetherTest.java (class com.example.tether.TetherTest)
+Suite: com.example.tether.TetherTest
+Framework: JUnit 4.13.2
+==============================================================================
+
+[Security log model tests] (4 tests) - Security audit log model
+  PASS  gettersReturnConstructorValues  (0 ms)
+  PASS  allowsNullOptionalFields  (0 ms)
+  PASS  preservesSeverityCaseExactly  (0 ms)
+  PASS  preservesTimestampBoundaryValues  (0 ms)
+
+[BLE radar logic tests] (17 tests) - BLE proximity radar calculations
+  PASS  smoothRssiFirstSampleReturnsRawValue  (0 ms)
+  PASS  smoothRssiAppliesEmaWeights  (0 ms)
+  PASS  smoothRssiMovesGraduallyTowardNewReading  (0 ms)
+  PASS  distanceAtReferencePowerIsOneMeter  (0 ms)
+  PASS  strongerSignalGivesSmallerDistance  (0 ms)
+  PASS  proximityLabelImmediateBelowOnePointFiveMeters  (0 ms)
+  PASS  proximityLabelAtExactImmediateBoundaryIsNear  (0 ms)
+  PASS  proximityLabelAtExactNearBoundaryIsNear  (0 ms)
+  PASS  proximityLabelFarAboveFiveMeters  (0 ms)
+  PASS  proximityColorMatchesEachZone  (0 ms)
+  PASS  shouldVibrateOnlyAboveThreshold  (0 ms)
+  PASS  vibrationIntervalUsesFormulaWhenAboveMinimum  (0 ms)
+  PASS  vibrationIntervalIsClampedToMinimum  (0 ms)
+  PASS  sectorIndexMapsAzimuthToTenDegreeSector  (0 ms)
+  PASS  sectorIndexWrapsNegativeAzimuth  (0 ms)
+  PASS  peakAzimuthIsCenterOfSector  (0 ms)
+  PASS  arrowRotationTargetWrapsAroundZero  (0 ms)
+
+[BLE payload tests] (5 tests) - BLE beacon payload generation
+  PASS  usesFirstSixCharactersOfSimSignatureUppercased  (3 ms)
+  PASS  signatureOfExactlySixCharactersIsAccepted  (0 ms)
+  PASS  signatureShorterThanSixFallsBackToModel  (0 ms)
+  PASS  nullSignatureFallsBackToSanitizedModel  (0 ms)
+  PASS  returnsDefaultWhenSignatureAndModelMissing  (0 ms)
+
+[SMS command logic tests] (11 tests) - Remote SMS command parsing and authorization
+  PASS  authorizesBodyStartingWithPin  (0 ms)
+  PASS  authorizesWithSurroundingWhitespace  (0 ms)
+  PASS  rejectsWrongPin  (0 ms)
+  PASS  rejectsMissingPinOrBody  (1 ms)
+  PASS  extractsLowercaseCommand  (0 ms)
+  PASS  extractsArgumentAfterCommand  (0 ms)
+  PASS  extractArgumentEmptyWhenNoArgument  (0 ms)
+  PASS  extractCommandEmptyWhenOnlyPinGiven  (0 ms)
+  PASS  unauthorizedBodyExtractsNothing  (0 ms)
+  PASS  classifiesDangerousCommandsAsWarning  (0 ms)
+  PASS  classifiesNonDangerousAndUnknownCommandsAsInfo  (0 ms)
+
+[PIN validator tests] (10 tests) - PIN setup and PIN change validation
+  PASS  setupAcceptsMinimumSixCharacterPin  (0 ms)
+  PASS  setupRejectsFiveCharacterPinAsTooShort  (0 ms)
+  PASS  setupRejectsMismatchedPins  (0 ms)
+  PASS  setupChecksLengthBeforeMismatch  (0 ms)
+  PASS  setupRejectsNullPin  (0 ms)
+  PASS  changeRejectsWrongCurrentPin  (0 ms)
+  PASS  changeRejectsShortNewPin  (0 ms)
+  PASS  changeRejectsMismatchedConfirmation  (0 ms)
+  PASS  changeAcceptsValidNewPin  (0 ms)
+  PASS  changeRejectsNullSavedPin  (0 ms)
+
+[Location logic tests] (8 tests) - Location link formatting and best-location selection
+  PASS  formatLinkIncludesCoordinatesAndAccuracy  (0 ms)
+  PASS  formatLinkTruncatesAccuracyTowardZero  (18 ms)
+  PASS  formatLinkHandlesNegativeCoordinates  (1 ms)
+  PASS  freshLocationBeatsStaleLocationEvenIfLessAccurate  (0 ms)
+  PASS  moreAccurateLocationWinsWhenBothFresh  (0 ms)
+  PASS  moreAccurateLocationWinsWhenBothStale  (0 ms)
+  PASS  freshnessBoundaryAtExactlySixtySecondsIsNotFresh  (0 ms)
+  PASS  equalAccuracyFavorsFirstLocation  (0 ms)
+
+[SHA-256 hashing tests] (4 tests) - SHA-256 SIM signature hashing
+  PASS  sha256MatchesKnownVectorForAbc  (0 ms)
+  PASS  sha256MatchesKnownVectorForEmptyString  (0 ms)
+  PASS  sha256ProducesSixtyFourLowercaseHexCharacters  (0 ms)
+  PASS  sha256IsDeterministicAndChangesWithInput  (14 ms)
+
+==============================================================================
+SUMMARY: 59 run, 59 passed, 0 failed, 0 ignored (100% pass)
+
+JUnitCore output:
+JUnit version 4.13.2
+...........................................................
+Time: 0.076
+
+OK (59 tests)
