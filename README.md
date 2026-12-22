@@ -1,14 +1,14 @@
 # 🛡️ Tether — Android Anti-Theft & Offline BLE Radar Tracking
 
-[![Download APK](https://img.shields.io/badge/Download-Latest%20APK-00C853?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Shah99r/Tether/releases/latest)
+[![Download APK](https://img.shields.io/badge/Download-Latest%20APK-00C853?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Shah99r/Tether/releases/download/v1.2/Tether-v1.2.apk)
 [![Android SDK](https://img.shields.io/badge/Android-API%2026%2B%20(8.0%2B)-07C160?style=for-the-badge&logo=android)](https://developer.android.com)
 
 ---
 
 ### 📱 Quick APK Download
 
-> **[📲 Click Here to Download Latest Tether APK (GitHub Releases)](https://github.com/Shah99r/Tether/releases/latest)**  
-> **[📦 Alternative Direct Download (GitHub Releases Page)](https://github.com/Shah99r/Tether/releases)**  
+> **[📲 Click Here to Download Tether-v1.2.apk (Direct Download)](https://github.com/Shah99r/Tether/releases/download/v1.2/Tether-v1.2.apk)**  
+> **[📦 View Release Details on GitHub (v1.2 Tag Page)](https://github.com/Shah99r/Tether/releases/tag/v1.2)**  
 > *Directly installable on any Android phone running Android 8.0 (API 26) up to Android 14+ (API 34).*
 
 ---
@@ -71,13 +71,12 @@ Execute anti-theft commands remotely from any phone by sending an SMS prefixed w
 ## 🚀 Installation & Build Options
 
 ### Option A: Download APK from GitHub Releases
-1. Open the [Tether GitHub Releases Page](https://github.com/Shah99r/Tether/releases/latest) on your Android device.
-2. Under **Assets**, tap the `.apk` file (e.g. `PhoneGuard-v1.2.apk` or `app-release.apk`) to download.
-3. If prompted, enable **"Install unknown apps"** in your browser settings.
-4. Tap **Install** and launch Tether.
+1. Open the [Direct Tether-v1.2.apk Download](https://github.com/Shah99r/Tether/releases/download/v1.2/Tether-v1.2.apk) link on your Android device.
+2. If prompted, enable **"Install unknown apps"** in your browser settings.
+3. Tap **Install** and launch Tether.
 
 ### Option B: Build APK Locally via Gradle / Android Studio
-If you prefer to build and install the APK directly from the source code:
+If you prefer to build and install the APK directly from source code:
 
 1. **Build Debug APK**:
    ```bash
