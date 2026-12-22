@@ -41,11 +41,12 @@ public class PinActivity extends AppCompatActivity {
                 String p1 = etNew.getText().toString();
                 String p2 = etConfirm.getText().toString();
 
-                if (p1.length() < 6) {
+                PinValidator.Result result = PinValidator.validateSetup(p1, p2);
+                if (result == PinValidator.Result.TOO_SHORT) {
                     Toast.makeText(this, R.string.err_pin_digits, Toast.LENGTH_SHORT).show();
                     return;
                 }
-                if (!p1.equals(p2)) {
+                if (result == PinValidator.Result.MISMATCH) {
                     Toast.makeText(this, R.string.err_pin_mismatch, Toast.LENGTH_SHORT).show();
                     return;
                 }

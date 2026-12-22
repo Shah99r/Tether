@@ -29,15 +29,17 @@ public class ResetPinActivity extends AppCompatActivity {
             String newPin = etNew.getText().toString();
             String confirm = etConfirm.getText().toString();
 
-            if (!current.equals(Prefs.pin(this))) {
+            PinValidator.Result result = PinValidator.validateChange(
+                    current, Prefs.pin(this), newPin, confirm);
+            if (result == PinValidator.Result.WRONG_CURRENT) {
                 Toast.makeText(this, R.string.err_current_pin_wrong, Toast.LENGTH_SHORT).show();
                 return;
             }
-            if (newPin.length() < 6) {
+            if (result == PinValidator.Result.TOO_SHORT) {
                 Toast.makeText(this, R.string.err_pin_digits, Toast.LENGTH_SHORT).show();
                 return;
             }
-            if (!newPin.equals(confirm)) {
+            if (result == PinValidator.Result.MISMATCH) {
                 Toast.makeText(this, R.string.err_pin_mismatch, Toast.LENGTH_SHORT).show();
                 return;
             }
