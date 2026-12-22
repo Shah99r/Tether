@@ -35,14 +35,6 @@ public class Prefs {
     public static void setBleBeaconEnabled(Context c, boolean v) { sp(c).edit().putBoolean("ble_beacon_enabled", v).apply(); }
 
     public static String getBleDevicePayload(Context c) {
-        String sig = simSig(c);
-        if (sig != null && sig.length() >= 6) {
-            return "Tether-" + sig.substring(0, 6).toUpperCase();
-        }
-        String name = android.os.Build.MODEL;
-        if (name != null && !name.isEmpty()) {
-            return "Tether-" + name.replaceAll("[^a-zA-Z0-9]", "");
-        }
-        return "Tether-Beacon";
+        return TetherLogic.blePayload(simSig(c), android.os.Build.MODEL);
     }
 }

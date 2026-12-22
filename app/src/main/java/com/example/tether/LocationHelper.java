@@ -20,8 +20,7 @@ public class LocationHelper {
     }
 
     public static String link(Location l) {
-        return "https://maps.google.com/?q=" + l.getLatitude() + "," + l.getLongitude()
-                + " (±" + (int) l.getAccuracy() + "m)";
+        return TetherLogic.formatLocationLink(l.getLatitude(), l.getLongitude(), l.getAccuracy());
     }
 
     public static String lastKnownLink(Context c, String fallback) {
@@ -60,11 +59,8 @@ public class LocationHelper {
     }
 
     private static boolean better(Location a, Location b) {
-        long ageA = Math.abs(System.currentTimeMillis() - a.getTime());
-        long ageB = Math.abs(System.currentTimeMillis() - b.getTime());
-        if (ageA < 60000 && ageB > 60000) return true;
-        if (ageB < 60000 && ageA > 60000) return false;
-        return a.getAccuracy() <= b.getAccuracy();
+        return TetherLogic.isBetterLocation(a.getTime(), a.getAccuracy(),
+                b.getTime(), b.getAccuracy(), System.currentTimeMillis());
     }
 
     private static Location bestLastKnown(LocationManager lm) {

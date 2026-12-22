@@ -11,8 +11,6 @@ import android.provider.Settings;
 import android.telephony.SmsMessage;
 import android.telephony.TelephonyManager;
 
-import java.util.Locale;
-
 public class SmsCommandReceiver extends BroadcastReceiver {
 
     @Override
@@ -34,17 +32,14 @@ public class SmsCommandReceiver extends BroadcastReceiver {
         String pin = Prefs.pin(c);
         if (pin.isEmpty() || body == null) return;
         body = body.trim();
-        String lower = body.toLowerCase(Locale.ROOT);
 
-        if (!lower.startsWith(pin)) { wrongSms(c, from, body); return; }
-        String rawRest = body.substring(pin.length()).trim();
-        int sp = rawRest.indexOf(' ');
-        String cmd = rawRest.substring(0, sp < 0 ? rawRest.length() : sp).toLowerCase(Locale.ROOT);
-        String arg = sp < 0 ? "" : rawRest.substring(sp + 1).trim();
+        if (!TetherLogic.isCommandAuthorized(pin, body)) { wrongSms(c, from, body); return; }
+        String cmd = TetherLogic.extractCommand(pin, body);
+        String arg = TetherLogic.extractArgument(pin, body);
         if (cmd.isEmpty()) { wrongSms(c, from, body); return; }
         Prefs.setWrongSmsCount(c, 0);
 
-        String severity = ("wipe".equals(cmd) || "lock".equals(cmd) || "alarm".equals(cmd) || "siren".equals(cmd)) ? "WARNING" : "INFO";
+        String severity = TetherLogic.commandSeverity(cmd);
         new TetherDbHelper(c).insertLog("SMS_COMMAND", severity, "Command '" + cmd + "' executed from " + from, null, null);
 
         DevicePolicyManager dpm = (DevicePolicyManager) c.getSystemService(Context.DEVICE_POLICY_SERVICE);
