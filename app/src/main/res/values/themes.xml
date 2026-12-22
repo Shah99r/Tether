@@ -4,5 +4,8 @@
         <item name="colorPrimary">@color/primary</item>
         <item name="android:statusBarColor">@color/primary_dark</item>
         <item name="android:windowBackground">@color/bg</item>
+        <item name="android:editTextColor">@color/text_dark</item>
+        <item name="android:textColorHint">@color/hint_dark</item>
+        <item name="editTextColor">@color/text_dark</item>
     </style>
 </resources>

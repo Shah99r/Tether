@@ -54,6 +54,8 @@
                 android:hint="@string/hint_current_pin"
                 android:inputType="numberPassword"
                 android:paddingHorizontal="12dp"
+                android:textColor="@color/text_dark"
+                android:textColorHint="@color/hint_dark"
                 android:textSize="15sp" />
 
             <EditText
@@ -65,6 +67,8 @@
                 android:hint="@string/hint_new_pin"
                 android:inputType="numberPassword"
                 android:paddingHorizontal="12dp"
+                android:textColor="@color/text_dark"
+                android:textColorHint="@color/hint_dark"
                 android:textSize="15sp" />
 
             <EditText
@@ -76,6 +80,8 @@
                 android:hint="@string/hint_confirm_pin"
                 android:inputType="numberPassword"
                 android:paddingHorizontal="12dp"
+                android:textColor="@color/text_dark"
+                android:textColorHint="@color/hint_dark"
                 android:textSize="15sp" />
 
             <Button

@@ -54,6 +54,8 @@
                 android:hint="@string/hint_trusted"
                 android:inputType="phone"
                 android:paddingHorizontal="12dp"
+                android:textColor="@color/text_dark"
+                android:textColorHint="@color/hint_dark"
                 android:textSize="15sp" />
 
             <Button

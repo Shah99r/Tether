@@ -53,6 +53,8 @@
                     android:gravity="center"
                     android:hint="@string/hint_enter_pin"
                     android:inputType="numberPassword"
+                    android:textColor="@color/text_dark"
+                    android:textColorHint="@color/hint_dark"
                     android:textSize="16sp" />
 
                 <Button
@@ -83,6 +85,8 @@
                     android:gravity="center"
                     android:hint="@string/hint_new_pin"
                     android:inputType="numberPassword"
+                    android:textColor="@color/text_dark"
+                    android:textColorHint="@color/hint_dark"
                     android:textSize="16sp" />
 
                 <EditText
@@ -94,6 +98,8 @@
                     android:gravity="center"
                     android:hint="@string/hint_confirm_pin"
                     android:inputType="numberPassword"
+                    android:textColor="@color/text_dark"
+                    android:textColorHint="@color/hint_dark"
                     android:textSize="16sp" />
 
                 <Button

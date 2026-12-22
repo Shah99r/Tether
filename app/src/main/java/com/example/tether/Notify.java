@@ -5,8 +5,8 @@ import android.app.NotificationManager;
 import android.content.Context;
 
 public class Notify {
-    public static final String CH_SERVICE = "koruma_service";
-    public static final String CH_ALERT = "koruma_alert";
+    public static final String CH_SERVICE = "korma_service";
+    public static final String CH_ALERT = "korma_alert";
 
     public static void channels(Context c) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);

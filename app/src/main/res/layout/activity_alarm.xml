@@ -26,11 +26,15 @@
     <EditText
         android:id="@+id/etAlarmPin"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="50dp"
         android:layout_marginTop="20dp"
+        android:background="@drawable/card_bg"
         android:gravity="center"
         android:hint="@string/hint_enter_pin"
-        android:inputType="numberPassword" />
+        android:inputType="numberPassword"
+        android:textColor="@color/text_dark"
+        android:textColorHint="@color/hint_dark"
+        android:textSize="16sp" />
 
     <Button
         android:id="@+id/btnStopAlarm"

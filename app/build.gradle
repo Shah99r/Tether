@@ -3,7 +3,7 @@ plugins {
 }
 
 def signingProps = new Properties()
-def signingPropsFile = rootProject.file("koruma-signing.properties")
+def signingPropsFile = rootProject.file("tether-signing.properties")
 if (signingPropsFile.exists()) {
     signingPropsFile.withInputStream { signingProps.load(it) }
 }
