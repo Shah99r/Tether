@@ -216,14 +216,8 @@ public class BleRadarActivity extends AppCompatActivity implements SensorEventLi
     }
 
     private void processRssiUpdate(int rawRssi) {
-        if (smoothedRssi == 0) {
-            smoothedRssi = rawRssi;
-        } else {
-            smoothedRssi = 0.3 * rawRssi + 0.7 * smoothedRssi;
-        }
-
-        double txPower = -59.0;
-        double distance = Math.pow(10.0, (txPower - smoothedRssi) / (10.0 * 2.5));
+        smoothedRssi = TetherLogic.smoothRssi(smoothedRssi, rawRssi);
+        double distance = TetherLogic.estimateDistanceMeters(smoothedRssi);
 
         runOnUiThread(() -> {
             tvRssi.setText(String.format(Locale.US, "%.0f dBm", smoothedRssi));
@@ -236,21 +230,13 @@ public class BleRadarActivity extends AppCompatActivity implements SensorEventLi
     }
 
     private void updateProximityBadge(double distance) {
-        if (distance < 1.5) {
-            tvProximityBadge.setText("Immediate (< 1.5m)");
-            tvProximityBadge.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#00C853")));
-        } else if (distance <= 5.0) {
-            tvProximityBadge.setText("Near (1.5m – 5m)");
-            tvProximityBadge.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#FFC107")));
-        } else {
-            tvProximityBadge.setText("Far (> 5m)");
-            tvProximityBadge.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#455A64")));
-        }
+        tvProximityBadge.setText(TetherLogic.proximityLabel(distance));
+        tvProximityBadge.setBackgroundTintList(ColorStateList.valueOf(
+                Color.parseColor(TetherLogic.proximityColor(distance))));
     }
 
     private void recordPeakAzimuth(double rssiVal) {
-        int sector = (int) (currentAzimuth / 10.0) % 36;
-        if (sector < 0) sector += 36;
+        int sector = TetherLogic.sectorIndex(currentAzimuth);
 
         if (!sectorHasData[sector] || rssiVal > sectorRssi[sector]) {
             sectorRssi[sector] = rssiVal;
@@ -267,15 +253,15 @@ public class BleRadarActivity extends AppCompatActivity implements SensorEventLi
         }
 
         if (bestSector != -1) {
-            peakSignalAzimuth = bestSector * 10.0f + 5.0f;
+            peakSignalAzimuth = TetherLogic.peakAzimuth(bestSector);
         }
         updateArrowRotation();
     }
 
     private void triggerVibrationIfNear(double rssiVal) {
-        if (rssiVal > -60.0) {
+        if (TetherLogic.shouldVibrate(rssiVal)) {
             long now = System.currentTimeMillis();
-            long interval = Math.max(150, (long) ((-rssiVal - 30.0) * 15.0));
+            long interval = TetherLogic.vibrationIntervalMs(rssiVal);
             if (now - lastVibrateTime >= interval) {
                 lastVibrateTime = now;
                 Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
@@ -326,7 +312,7 @@ public class BleRadarActivity extends AppCompatActivity implements SensorEventLi
     }
 
     private void updateArrowRotation() {
-        float targetAngle = (peakSignalAzimuth - currentAzimuth + 360) % 360;
+        float targetAngle = TetherLogic.arrowRotationTarget(peakSignalAzimuth, currentAzimuth);
         if (Math.abs(targetAngle - currentArrowRotation) > 1.0f) {
             ObjectAnimator.ofFloat(ivCompassArrow, "rotation", currentArrowRotation, targetAngle)
                     .setDuration(150)

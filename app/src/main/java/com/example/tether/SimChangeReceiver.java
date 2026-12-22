@@ -8,8 +8,6 @@ import android.content.pm.PackageManager;
 import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
 
-import java.security.MessageDigest;
-
 public class SimChangeReceiver extends BroadcastReceiver {
 
     private static final int SIM_STATE_LOADED = 10;
@@ -123,12 +121,6 @@ public class SimChangeReceiver extends BroadcastReceiver {
     }
 
     private static String sha(String s) {
-        try {
-            MessageDigest d = MessageDigest.getInstance("SHA-256");
-            byte[] h = d.digest(s.getBytes("UTF-8"));
-            StringBuilder out = new StringBuilder();
-            for (byte b : h) out.append(String.format("%02x", b));
-            return out.toString();
-        } catch (Throwable t) { return s; }
+        return TetherLogic.sha256Hex(s);
     }
 }
